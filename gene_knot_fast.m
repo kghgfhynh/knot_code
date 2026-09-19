@@ -158,7 +158,24 @@ f_new = min(f_trap, deltaF);
 
 %% 6. Compute the new cumulative feature function
 F_new = [0, cumsum(f_new)];
+% ===== Plot =====
+figure;
+plot(ubar, F_old, 'k-', 'LineWidth', 1.8);
+hold on;
+plot(ubar, F_new, 'r--', 'LineWidth', 1.8);
 
+xlabel('$u$', 'Interpreter', 'latex');
+ylabel('$F(u)$', 'Interpreter', 'latex');
+
+legend({'Original cumulative feature function', ...
+        'Truncated cumulative feature function'}, ...
+        'Interpreter', 'latex', ...
+        'Location', 'best');
+
+grid on;
+box on;
+
+set(gca, 'FontSize', 11);
 %% 7. Knot placement
 
 % Target feature values:
